@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17351f">
+  <title>Dizhsa — Aprende zapoteco del Valle</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Zapoteco del Valle · dixzhá</p>
+    <h1>Dizhsa</h1>
+    <p>Aprende palabras de Tlacolula y pueblos vecinos, poco a poco y sin inventar: cada tarjeta trae su fuente.</p>
+    <div class="stats">
+      <span><strong id="knownCount">0</strong> aprendidas</span>
+      <span><strong id="totalCount">0</strong> tarjetas</span>
+      <span><strong id="quizScore">0</strong> aciertos en quiz</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="cards">Tarjetas</button>
+    <button class="tab" data-tab="quiz">Quiz</button>
+    <button class="tab" data-tab="words">Palabras</button>
+    <button class="tab" data-tab="about">Acerca de</button>
+  </nav>
+
+  <main>
+    <section id="cards" class="panel active">
+      <div class="toolbar">
+        <label>Mazo
+          <select id="deckSelect">
+            <option value="all">Todos</option>
+            <option value="numeros">Números</option>
+            <option value="mercado">Mercado y casa</option>
+            <option value="frases">Personas y frases</option>
+          </select>
+        </label>
+        <span id="cardPosition"></span>
+      </div>
+
+      <button id="flashcard" class="flashcard" aria-label="Voltear tarjeta">
+        <small id="cardDeck"></small>
+        <strong id="cardFront"></strong>
+        <span id="cardPronunciation"></span>
+        <em id="cardHint">Toca para ver el significado</em>
+        <span id="cardBack" hidden></span>
+      </button>
+
+      <div class="actions">
+        <button id="prevCard">← Anterior</button>
+        <button id="markKnown" class="primary">Ya me la sé</button>
+        <button id="nextCard">Siguiente →</button>
+      </div>
+      <p class="note">La guía entre corchetes ayuda con la pronunciación, pero no sustituye escuchar a una persona hablante.</p>
+    </section>
+
+    <section id="quiz" class="panel">
+      <h2>Quiz rápido</h2>
+      <p class="hint">¿Qué significa esta palabra?</p>
+      <div class="quiz-word">
+        <strong id="quizWord"></strong>
+        <span id="quizPronunciation"></span>
+      </div>
+      <div id="quizOptions" class="quiz-options"></div>
+      <output id="quizResult" class="result">Elige una respuesta.</output>
+      <button id="nextQuiz" class="primary">Otra palabra</button>
+    </section>
+
+    <section id="words" class="panel">
+      <h2>Palabras</h2>
+      <input id="search" type="search" placeholder="Busca en zapoteco o español…">
+      <ul id="wordList" class="word-list"></ul>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>Acerca de esta app</h2>
+      <p>Enseña vocabulario inicial del zapoteco de Valles del norte central, llamado <strong>dixzhá</strong>, variante presente en Tlacolula de Matamoros y pueblos vecinos.</p>
+      <p>Las palabras y pronunciaciones iniciales vienen del curso abierto <em>Cali Chiu: un curso de zapoteco del valle</em>. No usamos voz automática en español para fingir pronunciación zapoteca.</p>
+      <p>Meta: sumar audio grabado por hablantes y correcciones de la comunidad antes de crecer el vocabulario.</p>
+      <p><a href="https://oer.haverford.edu/calichiu/chapter/8-lecsyony-xon/" target="_blank" rel="noreferrer">Ver la fuente inicial</a></p>
+    </section>
+  </main>
+
+  <footer>Hecha para aprender y cuidar la lengua, poco a poco.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
