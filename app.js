@@ -40,9 +40,56 @@ let cardIndex = 0;
 let showingBack = false;
 let quizWord = null;
 let quizAnswered = false;
+let quizQueue = [];
+let quizTimer = null;
+let recorder = null;
+let recordedChunks = [];
 
 const known = new Set(JSON.parse(localStorage.getItem("dizhsa-known") || "[]"));
 let quizScore = Number(localStorage.getItem("dizhsa-quiz-score") || 0);
+
+
+function audioSlug(word) {
+  return word.zap.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+}
+function openAudioDb() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("dizhsa-audio", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("recordings");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+async function saveRecording(word, blob) {
+  const db = await openAudioDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("recordings", "readwrite");
+    tx.objectStore("recordings").put(blob, audioSlug(word));
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function loadRecording(word) {
+  const db = await openAudioDb();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("recordings").objectStore("recordings").get(audioSlug(word));
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error);
+  });
+}
+async function playPronunciation(word) {
+  try {
+    const blob = await loadRecording(word);
+    const source = blob ? URL.createObjectURL(blob) : `audio/${audioSlug(word)}.mp3`;
+    const audio = new Audio(source);
+    audio.onerror = () => {
+      $("audioStatus").textContent = `Todavía no hay audio guardado para “${word.zap}”. Grábalo con una persona hablante desde la tarjeta.`;
+    };
+    await audio.play();
+  } catch {
+    $("audioStatus").textContent = `Todavía no hay audio guardado para “${word.zap}”.`;
+  }
+}
 
 function updateStats() {
   $("knownCount").textContent = known.size;
@@ -103,13 +150,54 @@ $("markKnown").addEventListener("click", () => {
   renderCard();
 });
 
+
+$("listenCard").addEventListener("click", () => playPronunciation(filtered[cardIndex]));
+$("listenQuiz").addEventListener("click", () => { if (quizWord) playPronunciation(quizWord); });
+$("recordCard").addEventListener("click", async () => {
+  const word = filtered[cardIndex];
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recordedChunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (event) => recordedChunks.push(event.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach((track) => track.stop());
+      const blob = new Blob(recordedChunks, { type: recorder.mimeType || "audio/webm" });
+      await saveRecording(word, blob);
+      $("recordCard").textContent = "🎙️ Grabar pronunciación";
+      $("audioStatus").textContent = `Audio guardado para “${word.zap}”. Toca Escuchar para oírlo.`;
+    };
+    recorder.start();
+    $("recordCard").textContent = "⏹️ Detener grabación";
+    $("audioStatus").textContent = `Grabando “${word.zap}”… di la palabra y toca Detener.`;
+  } catch {
+    $("audioStatus").textContent = "No pude usar el micrófono. Revisa el permiso del navegador.";
+  }
+});
+
 function shuffle(items) {
   return [...items].sort(() => Math.random() - 0.5);
 }
 
+function refillQuizQueue() {
+  quizQueue = shuffle(words);
+}
+function scheduleRepeats(word) {
+  for (let repeat = 0; repeat < 2; repeat += 1) {
+    const gap = 2 + Math.floor(Math.random() * 3); // después de 2 a 4 palabras
+    const position = Math.min(quizQueue.length, gap + repeat * 3);
+    quizQueue.splice(position, 0, word);
+  }
+}
 function newQuiz() {
+  clearTimeout(quizTimer);
   quizAnswered = false;
-  quizWord = words[Math.floor(Math.random() * words.length)];
+  if (!quizQueue.length) refillQuizQueue();
+  quizWord = quizQueue.shift();
   const wrong = shuffle(words.filter((word) => word.es !== quizWord.es)).slice(0, 3);
   const options = shuffle([quizWord, ...wrong]);
 
@@ -128,12 +216,15 @@ function newQuiz() {
       if (correct) {
         quizScore += 1;
         localStorage.setItem("dizhsa-quiz-score", String(quizScore));
-        $("quizResult").textContent = `¡Correcto! ${quizWord.zap} significa “${quizWord.es}”.`;
+        $("quizResult").textContent = `¡Correcto! ${quizWord.zap} significa “${quizWord.es}”. Sigue la otra…`;
+        quizTimer = setTimeout(newQuiz, 900);
       } else {
-        $("quizResult").textContent = `Casi. ${quizWord.zap} significa “${quizWord.es}”.`;
+        scheduleRepeats(quizWord);
+        $("quizResult").textContent = `Casi. ${quizWord.zap} significa “${quizWord.es}”. Te la repito dos veces más, repartida entre otras palabras.`;
         document.querySelectorAll("#quizOptions button").forEach((option) => {
           if (option.dataset.answer === quizWord.es) option.classList.add("correct");
         });
+        quizTimer = setTimeout(newQuiz, 1800);
       }
       updateStats();
     });
