@@ -265,3 +265,98 @@ $("copyHelp").addEventListener("click", async () => {
     $("copyStatus").textContent = "Seleccioné el mensaje para que lo copies.";
   }
 });
+
+
+// Juego tipo Babadum: dibujos, palabras, letras y mezcla
+const pictures = {
+  teiby:"1️⃣", tyop:"2️⃣", chon:"3️⃣", tap:"4️⃣", gai:"5️⃣", xop:"6️⃣", gaz:"7️⃣", xon:"8️⃣", ga:"9️⃣", "tsë":"🔟",
+  caj:"📦", dadich:"🛏️", gues:"🍲", gyia:"🌸", gyizhily:"🪑", lat:"🥫", mes:"🪵", plad:"🍽️", zhimy:"🧺", juguet:"🧸",
+  naa:"🙋", liu:"👉", ajy:"✅", tegwag:"❌", yo:"👍", Bac:"🏘️", "San Luc":"⛪", cali:"📍", bgaly:"💵", ricy:"👈"
+};
+let gameMode = "mix";
+let gameQueue = [];
+let gameWord = null;
+let gameAnswered = false;
+let gameStars = Number(localStorage.getItem("dizhsa-stars") || 0);
+let gameStreak = 0;
+let letterAnswer = [];
+
+function tone(ok) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [ok ? 660 : 220, ok ? 880 : 180].forEach((freq, i) => {
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.frequency.value = freq; osc.connect(gain); gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(.12, ctx.currentTime + i * .13);
+      gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .13 + .18);
+      osc.start(ctx.currentTime + i * .13); osc.stop(ctx.currentTime + i * .13 + .2);
+    });
+  } catch {}
+}
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  const colors = ["#ef476f","#ffd166","#06d6a0","#118ab2","#9b5de5"];
+  for (let i=0;i<45;i++) {
+    const piece=document.createElement("i");
+    piece.style.left=Math.random()*100+"%"; piece.style.background=colors[i%colors.length];
+    piece.style.animationDelay=(Math.random()*.35)+"s"; box.appendChild(piece);
+  }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),2100);
+}
+function updateGameStats() { $("gameStars").textContent=gameStars; $("gameStreak").textContent=gameStreak; }
+function gameOptions() {
+  return shuffle([gameWord, ...shuffle(words.filter(w=>w.zap!==gameWord.zap)).slice(0,3)]);
+}
+function finishGame(ok) {
+  if (gameAnswered) return; gameAnswered=true; tone(ok);
+  if (ok) {
+    gameStars+=1; gameStreak+=1; confetti();
+    localStorage.setItem("dizhsa-stars", String(gameStars));
+    $("gameResult").textContent=`¡Muy bien! ${gameWord.zap} = ${gameWord.es} ⭐`;
+  } else {
+    gameStreak=0;
+    for (let r=0;r<2;r++) gameQueue.splice(Math.min(gameQueue.length,2+Math.floor(Math.random()*3)+r*3),0,gameWord);
+    $("gameResult").textContent=`Casi. ${gameWord.zap} = ${gameWord.es}. Te la repito dos veces más entre otras.`;
+  }
+  updateGameStats(); setTimeout(newGame, ok?1200:2100);
+}
+function newGame() {
+  gameAnswered=false; letterAnswer=[];
+  if (!gameQueue.length) gameQueue=shuffle(words);
+  gameWord=gameQueue.shift();
+  const modes=["picture","word","letters"];
+  const mode=gameMode==="mix" ? modes[Math.floor(Math.random()*modes.length)] : gameMode;
+  const stage=$("gameStage");
+  if (mode==="picture") {
+    $("gamePrompt").textContent=`Toca el dibujo de “${gameWord.zap}” [${gameWord.pron}]`;
+    stage.innerHTML=`<div class="game-grid">${gameOptions().map(w=>`<button class="game-choice" data-zap="${w.zap}" aria-label="${w.es}">${pictures[w.zap]||"❓"}</button>`).join("")}</div>`;
+  } else if (mode==="word") {
+    $("gamePrompt").textContent="¿Cómo se dice este dibujo en zapoteco?";
+    stage.innerHTML=`<div class="big-picture">${pictures[gameWord.zap]||"❓"}</div><div class="game-grid">${gameOptions().map(w=>`<button class="game-choice word-choice" data-zap="${w.zap}">${w.zap}</button>`).join("")}</div>`;
+  } else {
+    $("gamePrompt").textContent=`Ordena las letras: ${pictures[gameWord.zap]||""} ${gameWord.es}`;
+    const letters=shuffle(gameWord.zap.replace(/\s/g,"").split(""));
+    stage.innerHTML=`<div class="big-picture">${pictures[gameWord.zap]||"❓"}</div><div class="letter-answer" id="letterAnswer"></div><div class="letter-bank">${letters.map((letter,i)=>`<button class="letter-tile" data-letter="${letter}" data-index="${i}">${letter}</button>`).join("")}</div>`;
+    stage.querySelectorAll(".letter-tile").forEach(tile=>tile.addEventListener("click",()=>{
+      if (gameAnswered || tile.classList.contains("used")) return;
+      tile.classList.add("used"); letterAnswer.push(tile.dataset.letter);
+      $("letterAnswer").innerHTML=letterAnswer.map(letter=>`<span class="letter-tile" style="display:grid;place-items:center;background:#c8e6c9">${letter}</span>`).join("");
+      const target=gameWord.zap.replace(/\s/g,"");
+      if (letterAnswer.length===target.length) finishGame(letterAnswer.join("")===target);
+    }));
+    $("gameResult").textContent="Toca las letras en orden.";
+    return;
+  }
+  $("gameResult").textContent="Elige la respuesta correcta.";
+  stage.querySelectorAll(".game-choice").forEach(choice=>choice.addEventListener("click",()=>{
+    const ok=choice.dataset.zap===gameWord.zap;
+    choice.classList.add(ok?"correct":"wrong");
+    if (!ok) stage.querySelectorAll(".game-choice").forEach(c=>{ if(c.dataset.zap===gameWord.zap)c.classList.add("correct"); });
+    finishGame(ok);
+  }));
+}
+document.querySelectorAll(".mode").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active"); gameMode=button.dataset.mode; newGame();
+}));
+updateGameStats(); newGame();

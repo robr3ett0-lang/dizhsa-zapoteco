@@ -81,3 +81,44 @@ footer { text-align: center; padding: 28px 0 42px; }
 }
 
 textarea { width: 100%; border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: var(--panel-2); color: var(--text); font: inherit; line-height: 1.5; resize: vertical; }
+
+.contact-button { display: inline-block; background: #25d366; color: #062b16; border-radius: 999px; padding: 14px 20px; font-weight: 900; text-decoration: none; }
+
+
+/* Dizhsa v2: colores vivos para niños */
+body { background: linear-gradient(160deg, #fff3b0 0%, #ffd6a5 34%, #caffbf 68%, #9bf6ff 100%); color: #263238; }
+.hero { text-align: center; }
+.hero p, .hint, .note, footer { color: #455a64; }
+.eyebrow { color: #d84315; }
+h1 { color: #1b5e20; text-shadow: 4px 4px 0 #ffecb3; }
+.stats span { background: rgb(255 255 255 / .72); border-color: #fff; }
+button { background: #fff; border-color: #cfd8dc; color: #263238; box-shadow: 0 4px 0 rgb(0 0 0 / .12); }
+button.active, button.primary { background: #ffca28; border-color: #ffb300; color: #4e342e; }
+.panel { background: rgb(255 255 255 / .9); border: 3px solid #fff; }
+.flashcard { background: linear-gradient(145deg, #fff9c4, #ffecb3); }
+select, input, textarea { background: #fff; color: #263238; border-color: #b0bec5; }
+.word-list li { background: #f1f8e9; border-color: #c5e1a5; }
+.word-list small { color: #607d8b; }
+.result { background: #fff8e1; }
+.game-top { display: flex; align-items: center; gap: 18px; }
+.mascot { font-size: 5rem; animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+.stars { margin-left: auto; background: #fff3e0; border-radius: 18px; padding: 12px 16px; text-align: center; font-weight: 800; }
+.mode-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.game-choice { min-height: 150px; border-radius: 28px; font-size: 4.2rem; white-space: normal; }
+.game-choice:nth-child(1) { background: #ffcdd2; } .game-choice:nth-child(2) { background: #bbdefb; }
+.game-choice:nth-child(3) { background: #c8e6c9; } .game-choice:nth-child(4) { background: #fff9c4; }
+.game-choice.word-choice { font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 900; }
+.game-choice.correct { outline: 6px solid #2e7d32; transform: scale(1.03); }
+.game-choice.wrong { outline: 6px solid #e53935; opacity: .65; }
+.big-picture { text-align: center; font-size: 7rem; line-height: 1.15; }
+.big-word { text-align: center; font-size: clamp(2.6rem, 10vw, 4.8rem); font-weight: 950; color: #1b5e20; }
+.letter-answer { min-height: 74px; display: flex; justify-content: center; align-items: center; gap: 7px; flex-wrap: wrap; margin: 16px 0; }
+.letter-bank { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+.letter-tile { width: 58px; height: 58px; border-radius: 16px; font-size: 1.7rem; font-weight: 900; padding: 0; }
+.letter-tile.used { opacity: .25; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.confetti i { position: absolute; top: -20px; width: 12px; height: 18px; animation: fall 1.4s ease-in forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
+@media (max-width: 640px) { .mascot { font-size: 3.6rem; } .game-choice { min-height: 125px; } }
