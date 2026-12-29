@@ -30,11 +30,36 @@ const words = [
   { zap: "San Luc", pron: "Sann Lu’uc", es: "San Lucas Quiaviní", deck: "frases" },
   { zap: "cali", pron: "cali", es: "dónde", deck: "frases" },
   { zap: "bgaly", pron: "bgaaly", es: "cuánto (dinero)", deck: "frases" },
-  { zap: "ricy", pron: "ri’cy", es: "ahí", deck: "frases" }
+  { zap: "ricy", pron: "ri’cy", es: "ahí", deck: "frases" },
+  { zap: "bca", pron: "bca’ah", es: "zanate", deck: "animales" },
+  { zap: "bzeiny", pron: "bzèiny", es: "venado", deck: "animales" },
+  { zap: "many", pron: "ma’any", es: "animal", deck: "animales" },
+  { zap: "zhacw", pron: "zh:aa’cw", es: "cucaracha", deck: "animales" },
+  { zap: "bistied", pron: "bistiied", es: "vestido", deck: "ropa" },
+  { zap: "cotony", pron: "cotoony", es: "camisa; blusa", deck: "ropa" },
+  { zap: "fald", pron: "fa’alld", es: "falda", deck: "ropa" },
+  { zap: "cason", pron: "casoon", es: "pantalones", deck: "ropa" },
+  { zap: "bai", pron: "ba’ai", es: "rebozo", deck: "ropa" },
+  { zap: "lady", pron: "lahdy", es: "ropa", deck: "ropa" },
+  { zap: "dad", pron: "da’ad", es: "padre, papá", deck: "familia" },
+  { zap: "nan", pron: "nnàaan", es: "madre, mamá", deck: "familia" },
+  { zap: "nanmam", pron: "nna’anma’mm", es: "abuela", deck: "familia" },
+  { zap: "liaz", pron: "liihahz", es: "casa", deck: "familia" },
+  { zap: "amiegw", pron: "amie’gw", es: "amigo, amiga", deck: "familia" },
+  { zap: "cwen", pron: "cwe’enn", es: "historia, cuento", deck: "familia" },
+  { zap: "gueu", pron: "guèu’", es: "río", deck: "comida" },
+  { zap: "rros", pron: "rro’s", es: "arroz", deck: "comida" },
+  { zap: "cub", pron: "cu’uhb", es: "tejate; masa", deck: "comida" },
+  { zap: "zhi", pron: "zhii", es: "mañana", deck: "comida" },
+  { zap: "pes", pron: "pe’s", es: "peso (dinero)", deck: "mercado" },
+  { zap: "gasolyen", pron: "gasolye’nn", es: "gasolina", deck: "mercado" },
+  { zap: "basquetbol", pron: "basque’tbo’ll", es: "baloncesto", deck: "frases" },
+  { zap: "gwen", pron: "gween", es: "bueno, amable", deck: "frases" }
+
 ];
 
 const $ = (id) => document.getElementById(id);
-const deckNames = { numeros: "Números", mercado: "Mercado y casa", frases: "Personas y frases" };
+const deckNames = { numeros: "Números", mercado: "Mercado y casa", frases: "Personas y frases", animales: "Animales", ropa: "Ropa", familia: "Familia y casa", comida: "Comida y naturaleza" };
 let filtered = words;
 let cardIndex = 0;
 let showingBack = false;
@@ -271,7 +296,9 @@ $("copyHelp").addEventListener("click", async () => {
 const pictures = {
   teiby:"1️⃣", tyop:"2️⃣", chon:"3️⃣", tap:"4️⃣", gai:"5️⃣", xop:"6️⃣", gaz:"7️⃣", xon:"8️⃣", ga:"9️⃣", "tsë":"🔟",
   caj:"📦", dadich:"🛏️", gues:"🍲", gyia:"🌸", gyizhily:"🪑", lat:"🥫", mes:"🪵", plad:"🍽️", zhimy:"🧺", juguet:"🧸",
-  naa:"🙋", liu:"👉", ajy:"✅", tegwag:"❌", yo:"👍", Bac:"🏘️", "San Luc":"⛪", cali:"📍", bgaly:"💵", ricy:"👈"
+  naa:"🙋", liu:"👉", ajy:"✅", tegwag:"❌", yo:"👍", Bac:"🏘️", "San Luc":"⛪", cali:"📍", bgaly:"💵", ricy:"👈",
+  bca:"🐦‍⬛", bzeiny:"🦌", many:"🐾", zhacw:"🪳", bistied:"👗", cotony:"👕", fald:"👚", cason:"👖", bai:"🧣", lady:"👕",
+  dad:"👨", nan:"👩", nanmam:"👵", liaz:"🏠", amiegw:"🤝", cwen:"📖", gueu:"🏞️", rros:"🍚", cub:"🥤", zhi:"🌅", pes:"🪙", gasolyen:"⛽", basquetbol:"🏀", gwen:"😊"
 };
 let gameMode = "mix";
 let gameQueue = [];
