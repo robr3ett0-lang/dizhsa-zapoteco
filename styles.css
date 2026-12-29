@@ -122,3 +122,39 @@ select, input, textarea { background: #fff; color: #263238; border-color: #b0bec
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; animation: fall 1.4s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
 @media (max-width: 640px) { .mascot { font-size: 3.6rem; } .game-choice { min-height: 125px; } }
+
+
+/* Limpieza móvil: menú hamburguesa y juego más arriba */
+.menu-button {
+  position: fixed; top: 14px; right: 14px; z-index: 30;
+  width: 52px; height: 52px; border-radius: 16px; padding: 0;
+  font-size: 1.7rem; font-weight: 900; background: #fff;
+}
+.tabs {
+  position: fixed; top: 74px; right: 14px; z-index: 29;
+  width: min(270px, calc(100vw - 28px));
+  display: none; flex-direction: column; overflow: visible;
+  background: rgb(255 255 255 / .97); border-radius: 22px; padding: 12px;
+  box-shadow: 0 22px 55px rgb(0 0 0 / .22);
+}
+.tabs.open { display: flex; }
+.tabs .tab { width: 100%; text-align: left; }
+.hero { padding: 24px 64px 8px 0; text-align: left; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); }
+.hero > p:not(.eyebrow) { display: none; }
+.stats { margin-top: 10px; gap: 7px; }
+.stats span { padding: 7px 10px; font-size: .9rem; }
+main { margin-top: 14px; }
+.panel { padding: 20px; }
+.game-top { gap: 12px; }
+.game-top h2 { margin: 0 0 6px; font-size: 1.55rem; }
+#gamePrompt { font-size: clamp(1.45rem, 6vw, 2rem); line-height: 1.25; font-weight: 850; color: #263238; margin: 0; }
+.mascot { font-size: 3.8rem; }
+.stars { padding: 9px 12px; }
+.mode-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; margin: 16px 0; }
+.mode-row .mode { padding: 9px 4px; font-size: .86rem; }
+.game-choice { min-height: 145px; }
+@media (min-width: 761px) {
+  .hero { text-align: center; padding-right: 0; }
+  .stats { justify-content: center; }
+}

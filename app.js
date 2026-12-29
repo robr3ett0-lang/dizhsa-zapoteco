@@ -387,3 +387,18 @@ document.querySelectorAll(".mode").forEach(button=>button.addEventListener("clic
   button.classList.add("active"); gameMode=button.dataset.mode; newGame();
 }));
 updateGameStats(); newGame();
+
+
+const menuButton = $("menuButton");
+const mainMenu = $("mainMenu");
+menuButton.addEventListener("click", () => {
+  const open = mainMenu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "×" : "☰";
+});
+document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+  mainMenu.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.textContent = "☰";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
