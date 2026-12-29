@@ -254,3 +254,14 @@ renderWords();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+
+
+$("copyHelp").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("helpMessage").value);
+    $("copyStatus").textContent = "Mensaje copiado. Pégalo donde quieras pedir ayuda.";
+  } catch {
+    $("helpMessage").select();
+    $("copyStatus").textContent = "Seleccioné el mensaje para que lo copies.";
+  }
+});
