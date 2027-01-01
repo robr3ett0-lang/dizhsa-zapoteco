@@ -4,7 +4,7 @@ App sencilla para móvil y PC para aprender vocabulario inicial del zapoteco de 
 
 ## Incluye
 
-- Juego interactivo para niños: dibujos, palabras, letras y mezcla
+- Juego interactivo: dibujos, palabras, letras y mezcla
 - 54 tarjetas: números, mercado/casa, personas/frases, animales, ropa, familia/casa y comida/naturaleza
 - Quiz con repetición espaciada
 - Buscador de palabras
