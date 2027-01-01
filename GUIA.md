@@ -19,17 +19,4 @@
 - **Settings**: configuración, incluida **Pages** para publicar la web.
 - **Insights**: estadísticas y actividad.
 
-## Forma segura de practicar
 
-1. En **Code**, abre el archivo.
-2. Toca el lápiz **Edit**.
-3. Cambia una cosa pequeña, por ejemplo un texto.
-4. Abajo escribe qué cambiaste.
-5. Toca **Commit changes**.
-6. Espera unos minutos y recarga la página publicada.
-
-Para cambios grandes, mejor crear una rama nueva, probar ahí y luego abrir un **Pull request**. Así `main`, la versión publicada, no se rompe mientras practicas.
-
-## Si borras algo por error
-
-No entres en pánico: GitHub guarda el historial. En la lista de archivos busca **commits** o el reloj de historial, abre el cambio anterior y restaura el archivo. También puedes pedir ayuda antes de borrar.
